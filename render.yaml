@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: jean-chocolatier
+    env: node
+    plan: free
+    # Root directory : laissez vide (.) si votre dépôt Git est dans ce dossier
+    # Ou mettez "Site Cursor" si votre dépôt Git est au niveau parent
+    rootDir: .
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: EMAIL_PASSWORD
+        sync: false  # À configurer manuellement dans le dashboard Render
+
